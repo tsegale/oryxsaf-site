@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+/* Native cross-document MPA View Transitions (smooth crossfade between all 5 HTML pages) */
+@view-transition {
+  navigation: auto;
+}
+
+@theme {
+  /* Official OryxSAF Brand Palette extracted directly from brand mark */
+  --color-navy-950: #021329;
+  --color-navy-900: #042141;
+  --color-navy-800: #0A2E57;
+  --color-navy-700: #154070;
+  --color-navy-100: #E9EFF6;
+  --color-navy-50: #F4F7FA;
+
+  --color-gold-700: #7D5615;
+  --color-gold-600: #B07822;
+  --color-gold-500: #CA9238;
+  --color-gold-400: #DAA752;
+  --color-gold-100: #F7EFE0;
+  --color-gold-50: #FBF7F0;
+
+  --color-green-700: #245B32;
+  --color-green-600: #3D8348;
+  --color-green-500: #4EA04C;
+  --color-green-100: #E6F3E8;
+  --color-green-50: #F2F9F3;
+
+  --color-paper: #F6F7F5;
+  --color-ink: #162638;
+  --color-muted: #455568;
+
+  --font-display: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-navy-900);
+    background-color: #ffffff;
+    caret-color: #CA9238;
+    scrollbar-color: rgba(4, 33, 65, 0.35) #F6F7F5;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F6F7F5;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(4, 33, 65, 0.32);
+    border: 2px solid #F6F7F5;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(4, 33, 65, 0.55);
+  }
+
+  ::selection {
+    background: rgba(202, 146, 56, 0.28);
+    color: #042141;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  /* High-contrast accessible keyboard focus rings (>4.4:1 light, >8:1 dark) */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex="0"]:focus-visible {
+    outline: 2.5px solid #8A5D12;
+    outline-offset: 3px;
+  }
+
+  .bg-\[\#042141\] a:focus-visible,
+  .bg-\[\#042141\] button:focus-visible,
+  .bg-\[\#021329\] a:focus-visible,
+  .bg-\[\#021329\] button:focus-visible,
+  .hero a:focus-visible,
+  .hero button:focus-visible,
+  .closing a:focus-visible,
+  .closing button:focus-visible {
+    outline: 2.5px solid #DAA752;
+    outline-offset: 3px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Shared container enforcing identical left/right margins (80px at 1440px, 24px on mobile) */
+.wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@media (min-width: 1024px) {
+  .wrap {
+    padding-inline: 0;
+    width: min(1280px, calc(100% - 160px));
+  }
+}
+
+/* Skip link: first Tab stop, visible immediately on keyboard focus */
+.skip-link {
+  position: fixed;
+  top: 14px;
+  left: 24px;
+  z-index: 100;
+  padding: 10px 18px;
+  background: #042141;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 2px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .skip-link {
+    left: max(80px, calc((100vw - 1280px) / 2));
+  }
+}
+
+.skip-link:focus-visible {
+  clip-path: none;
+  outline: 2.5px solid #CA9238;
+  outline-offset: 2px;
+}
+
+/* Clean hero background scrim via pseudo-element */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 19, 41, 0.90) 0%,
+    rgba(4, 33, 65, 0.66) 54%,
+    rgba(4, 33, 65, 0.16) 100%
+  );
+}
+
+/* Calibrated subtle horizon indicator pulse for live instrumentation feel */
+@keyframes horizonSweep {
+  0%, 100% {
+    transform: translateX(0%);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateX(180%);
+    opacity: 1;
+  }
+}
+
+.horizon-pulse {
+  animation: horizonSweep 6.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@layer components {
+  /* Nav link with calibrated hairline underline draw (never color-swap alone) */
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 6px;
+    height: 2px;
+    background-color: #CA9238;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (min-width: 1280px) {
+    .nav-link::after {
+      left: 0.875rem;
+      right: 0.875rem;
+    }
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link:hover {
+    transform: translateY(-1px);
+  }
+
+  .nav-link[aria-current="page"]:hover::after {
+    background-color: #042141;
+  }
+
+  /* Strictly TWO button styles across the entire site: Primary Gold + Secondary Navy */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 2px;
+    background-color: #CA9238;
+    color: #021329;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-primary svg {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-primary:hover {
+    background-color: #DAA752;
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:hover svg {
+    transform: translateX(3px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 2px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background-color: #042141;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-secondary svg {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-secondary:hover {
+    background-color: #0A2E57;
+    border-color: #CA9238;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary:hover svg {
+    transform: translateX(3px);
+  }
+
+  .btn-secondary:active {
+    transform: translateY(0) scale(0.985);
+  }
+}
+
+/* OryxSAF Navy & Gold calibration theme for the Anatomy isometric figure */
+.iso.oryx-iso-theme {
+  --anatomy-page: #021329;
+  --anatomy-card: #042141;
+  --anatomy-paper: #061D3A;
+  --anatomy-face: #0C2E56;
+  --anatomy-top: #10325A;
+  --anatomy-shade-0: #04162D;
+  --anatomy-shade-1: #071F3D;
+  --anatomy-shade-2: #0A284C;
+  --anatomy-shade-3: #0D3059;
+  --anatomy-lit-top: #1D436D;
+  --anatomy-lit-shade: #12335A;
+  --anatomy-hi: #EAF1F8;
+  --anatomy-mid: #8BA5C4;
+  --anatomy-lo: #4B698D;
+  --anatomy-faint: #274469;
+  --anatomy-lit: #DAA752;
+  --anatomy-halo: #010A16;
+  --anatomy-halo-opacity: 0.85;
+  --anatomy-dot: #EAF1F8;
+  --anatomy-weight: 0.75px;
+}
+
+/* One-time crisp hero entrance on page load */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-enter] .enter-item {
+  animation: heroEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-enter] .enter-delay-1 {
+  animation-delay: 70ms;
+}
+
+[data-enter] .enter-delay-2 {
+  animation-delay: 140ms;
+}
+
+[data-enter] .enter-delay-3 {
+  animation-delay: 210ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] .enter-item,
+  .horizon-pulse {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
