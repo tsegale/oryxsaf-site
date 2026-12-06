@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tsegale.github.io/oryxsaf-site/sitemap.xml
