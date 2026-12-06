@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { ParallaxHero, ImageCurtain } from '../components/Motion';
 import { ReFuelEUChart } from '../components/ReFuelEUChart';
+import { withBase } from '../utils/url';
 
 const CAPITAL_LAYERS = [
   {
@@ -277,7 +278,7 @@ export const InvestorsPage: React.FC = () => {
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#042141]">
                   <img
-                    src={partner.image}
+                    src={withBase(partner.image)}
                     alt={partner.imageAlt}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"

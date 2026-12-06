@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Flame, Zap, Droplets } from 'lucide-react';
 import { PBtLAnatomyFigure } from './iso/PBtLAnatomyFigure';
+import { withBase } from '../utils/url';
 
 interface Stage {
   id: string;
@@ -109,7 +110,7 @@ export const PBtLProcessFlow: React.FC = () => {
 
           <div className="min-h-[260px] overflow-hidden bg-[#021329] lg:col-span-6 lg:min-h-[320px]">
             <img
-              src={current.image}
+              src={withBase(current.image)}
               alt={current.imageAlt}
               className="h-full w-full object-cover"
             />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Compass, Globe2, Anchor } from 'lucide-react';
 import { ParallaxHero, ImageCurtain } from '../components/Motion';
+import { withBase } from '../utils/url';
 import {
   SynthesisPillarIcon,
   DropInPillarIcon,
@@ -63,12 +64,12 @@ export const HomePage: React.FC = () => {
         </p>
 
         <div className="enter-item enter-delay-2 mt-7 flex flex-wrap items-center gap-3.5 sm:mt-9">
-          <a href="/technology/" className="btn-primary">
+          <a href={withBase('/technology/')} className="btn-primary">
             <span>Explore Our Technology</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
 
-          <a href="/investors/" className="btn-secondary">
+          <a href={withBase('/investors/')} className="btn-secondary">
             <span>View Investor Opportunities</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -129,7 +130,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="mt-8">
-                <a href="/products/" className="btn-secondary">
+                <a href={withBase('/products/')} className="btn-secondary">
                   <span>Inspect Fuel Specifications</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -188,12 +189,12 @@ export const HomePage: React.FC = () => {
             {CORE_PILLARS.map((pillar) => (
               <a
                 key={pillar.title}
-                href={pillar.link}
+                href={withBase(pillar.link)}
                 className="group flex h-full flex-col overflow-hidden rounded-sm border border-[#042141]/14 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CA9238] hover:shadow-[0_18px_40px_rgba(4,33,65,0.09)]"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#042141]">
                   <img
-                    src={pillar.image}
+                    src={withBase(pillar.image)}
                     alt={pillar.imageAlt}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -282,7 +283,7 @@ export const HomePage: React.FC = () => {
               </div>
 
               <div className="mt-7">
-                <a href="/technology/#project-oryx" className="btn-primary">
+                <a href={withBase('/technology/#project-oryx')} className="btn-primary">
                   <span>Explore Project Oryx</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>

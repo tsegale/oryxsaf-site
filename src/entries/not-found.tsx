@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Layout } from '../components/Layout';
+import { withBase } from '../utils/url';
 import '../index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -23,11 +24,11 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
                 overview or explore Project Oryx directly.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <a href="/" className="btn-primary">
+                <a href={withBase('/')} className="btn-primary">
                   <span>Return to Home</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-                <a href="/technology/" className="btn-secondary">
+                <a href={withBase('/technology/')} className="btn-secondary">
                   <span>Explore Our Technology</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>

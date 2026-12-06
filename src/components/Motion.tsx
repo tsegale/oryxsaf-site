@@ -1,4 +1,5 @@
 import React from 'react';
+import { withBase } from '../utils/url';
 
 export const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -19,7 +20,7 @@ export const ImageCurtain: React.FC<ImageCurtainProps> = ({
 }) => (
   <div className={`group relative overflow-hidden rounded-sm bg-[#042141]/8 ${aspectClass} ${className}`}>
     <img
-      src={src}
+      src={withBase(src)}
       alt={alt}
       loading="lazy"
       className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025] ${imgClassName}`}
@@ -50,7 +51,7 @@ export const ParallaxHero: React.FC<ParallaxHeroProps> = ({
     className="hero relative flex min-h-[100svh] w-full flex-col justify-center overflow-hidden bg-[#021329] pt-[76px] lg:h-[100vh]"
   >
     <img
-      src={imageSrc}
+      src={withBase(imageSrc)}
       alt={imageAlt}
       className={`pointer-events-none absolute inset-x-0 top-[76px] bottom-0 z-0 h-[calc(100%-76px)] w-full object-cover lg:inset-0 lg:h-full ${imagePosition}`}
     />

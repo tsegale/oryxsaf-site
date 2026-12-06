@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { ArrowRight, CheckCircle2, Anchor, Zap, Gauge } from 'lucide-react';
 import { ParallaxHero, ImageCurtain } from '../components/Motion';
 import { PBtLProcessFlow } from '../components/PBtLProcessFlow';
+import { withBase } from '../utils/url';
 
 const DEVELOPMENT_STAGES = [
   { stage: '01', name: 'Concept Note & Pre-Feasibility', status: 'Active Focus', active: true },
@@ -45,7 +46,7 @@ export const TechnologyPage: React.FC = () => {
               <span>Inspect Project Oryx</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <a href="/products/" className="btn-secondary">
+            <a href={withBase('/products/')} className="btn-secondary">
               <span>View Fuel Slate</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -146,7 +147,7 @@ export const TechnologyPage: React.FC = () => {
                       Structured Path to FID
                     </h3>
                   </div>
-                  <a href="/investors/#inquiry" className="btn-primary">
+                  <a href={withBase('/investors/#inquiry')} className="btn-primary">
                     <span>Partner With Us</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>

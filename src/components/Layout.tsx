@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { EASE_EDITORIAL } from './Motion';
+import { withBase } from '../utils/url';
 
 export type PageKey = 'home' | 'technology' | 'products' | 'esg' | 'investors';
 
@@ -13,11 +14,11 @@ interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { key: 'home', index: '01', label: 'Home', href: '/' },
-  { key: 'technology', index: '02', label: 'Technology & Projects', href: '/technology/' },
-  { key: 'products', index: '03', label: 'Our Products', href: '/products/' },
-  { key: 'esg', index: '04', label: 'ESG & Impact', href: '/esg/' },
-  { key: 'investors', index: '05', label: 'Investors & Partners', href: '/investors/' },
+  { key: 'home', index: '01', label: 'Home', href: withBase('/') },
+  { key: 'technology', index: '02', label: 'Technology & Projects', href: withBase('/technology/') },
+  { key: 'products', index: '03', label: 'Our Products', href: withBase('/products/') },
+  { key: 'esg', index: '04', label: 'ESG & Impact', href: withBase('/esg/') },
+  { key: 'investors', index: '05', label: 'Investors & Partners', href: withBase('/investors/') },
 ];
 
 interface LayoutProps {
@@ -58,12 +59,12 @@ export const Layout: React.FC<LayoutProps> = ({ activePage, children }) => {
 
         <div className="wrap flex h-[76px] items-center justify-between gap-3">
           <a
-            href="/"
+            href={withBase('/')}
             className="inline-flex min-h-[44px] shrink-0 items-center transition-transform duration-200 hover:scale-[1.03]"
             aria-label="OryxSAF Energy Home"
           >
             <img
-              src="/images/brand/oryxsaf-logo-color.png"
+              src={withBase('/images/brand/oryxsaf-logo-color.png')}
               alt="OryxSAF Energy"
               className="h-8 w-auto object-contain sm:h-11 lg:h-11"
             />
@@ -90,7 +91,7 @@ export const Layout: React.FC<LayoutProps> = ({ activePage, children }) => {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <a href="/investors/#inquiry" className="btn-primary hidden sm:inline-flex">
+            <a href={withBase('/investors/#inquiry')} className="btn-primary hidden sm:inline-flex">
               <span>Partner With Us</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -135,7 +136,7 @@ export const Layout: React.FC<LayoutProps> = ({ activePage, children }) => {
                     </a>
                   );
                 })}
-                <a href="/investors/#inquiry" className="btn-primary mt-4 w-full">
+                <a href={withBase('/investors/#inquiry')} className="btn-primary mt-4 w-full">
                   <span>Partner With Us</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -157,7 +158,7 @@ export const Layout: React.FC<LayoutProps> = ({ activePage, children }) => {
                 Ready to build clean aviation infrastructure?
               </h2>
               <div className="mt-7 flex flex-wrap items-center gap-4">
-                <a href="/investors/#inquiry" className="btn-primary">
+                <a href={withBase('/investors/#inquiry')} className="btn-primary">
                   <span>Partner With Us</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -207,12 +208,12 @@ export const Layout: React.FC<LayoutProps> = ({ activePage, children }) => {
                 drop-in sustainable aviation fuel for global markets.
               </p>
               <a
-                href="/"
+                href={withBase('/')}
                 className="mt-5 inline-flex min-h-[44px] items-center rounded-sm bg-white px-4 py-2.5"
                 aria-label="OryxSAF Energy Home"
               >
                 <img
-                  src="/images/brand/oryxsaf-logo-color.png"
+                  src={withBase('/images/brand/oryxsaf-logo-color.png')}
                   alt="OryxSAF Energy"
                   className="h-9 w-auto object-contain"
                 />

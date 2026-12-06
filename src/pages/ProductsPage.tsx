@@ -10,6 +10,7 @@ import {
   Recycle,
 } from 'lucide-react';
 import { ParallaxHero, ImageCurtain } from '../components/Motion';
+import { withBase } from '../utils/url';
 
 const PRODUCT_SLATE = [
   {
@@ -299,7 +300,7 @@ export const ProductsPage: React.FC = () => {
               </div>
 
               <div className="mt-7">
-                <a href="/investors/#inquiry" className="btn-primary">
+                <a href={withBase('/investors/#inquiry')} className="btn-primary">
                   <span>Request Off-Take Briefing</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>

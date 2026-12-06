@@ -33,6 +33,7 @@ function mpaTrailingSlashPlugin(): Plugin {
 }
 
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   appType: 'mpa',
   plugins: [mpaTrailingSlashPlugin(), react(), tailwindcss()],
   server: {

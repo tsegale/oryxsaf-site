@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Sprout, Droplets, Trees, ShieldCheck, Landmark } from 'lucide-react';
 import { ParallaxHero, ImageCurtain } from '../components/Motion';
+import { withBase } from '../utils/url';
 
 const SDG_CARDS = [
   {
@@ -89,7 +90,7 @@ export const EsgPage: React.FC = () => {
               <span>Explore Rangeland Restoration</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <a href="/investors/" className="btn-secondary">
+            <a href={withBase('/investors/')} className="btn-secondary">
               <span>Review Governance Standards</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -182,7 +183,7 @@ export const EsgPage: React.FC = () => {
               >
                 <div className="shrink-0">
                   <img
-                    src={sdg.icon}
+                    src={withBase(sdg.icon)}
                     alt={`${sdg.code}: ${sdg.title}`}
                     loading="lazy"
                     className="h-24 w-24 rounded-sm object-cover shadow-sm sm:h-28 sm:w-28"
@@ -249,7 +250,7 @@ export const EsgPage: React.FC = () => {
               </div>
 
               <div className="mt-7">
-                <a href="/investors/" className="btn-primary">
+                <a href={withBase('/investors/')} className="btn-primary">
                   <span>Review Capital Structure</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
